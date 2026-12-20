@@ -5,7 +5,7 @@ const DB = path.join(__dirname, 'data', 'db.json');
 const PUB = path.join(__dirname, 'public');
 const DISTRICTS = ['Mysuru','Mandya','Kolar','Belagavi','Dharwad','Hassan','Tumakuru','Chikkaballapur'];
 const CATEGORIES = ['Vegetables','Fruits','Grains','Pulses','Spices'];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.ico': 'image/x-icon', '.png': 'image/png', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 function load() {
   if (!fs.existsSync(DB)) {
