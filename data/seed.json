@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "crop": "Tomato",
+    "cat": "Vegetables",
+    "farmer": "Ramesh Gowda",
+    "phone": "9845012301",
+    "dist": "Kolar",
+    "price": 22,
+    "qty": 800,
+    "org": false,
+    "trend": [
+      30,
+      28,
+      26,
+      25,
+      24,
+      22
+    ]
+  },
+  {
+    "id": 2,
+    "crop": "Ragi",
+    "cat": "Grains",
+    "farmer": "Lakshmamma",
+    "phone": "9845012302",
+    "dist": "Tumakuru",
+    "price": 38,
+    "qty": 1500,
+    "org": true,
+    "trend": [
+      34,
+      35,
+      36,
+      36,
+      37,
+      38
+    ]
+  },
+  {
+    "id": 3,
+    "crop": "Mango (Alphonso)",
+    "cat": "Fruits",
+    "farmer": "Shivanand Patil",
+    "phone": "9845012303",
+    "dist": "Dharwad",
+    "price": 110,
+    "qty": 300,
+    "org": false,
+    "trend": [
+      140,
+      130,
+      125,
+      120,
+      115,
+      110
+    ]
+  },
+  {
+    "id": 4,
+    "crop": "Onion",
+    "cat": "Vegetables",
+    "farmer": "Basavaraj Hiremath",
+    "phone": "9845012304",
+    "dist": "Belagavi",
+    "price": 28,
+    "qty": 2000,
+    "org": false,
+    "trend": [
+      24,
+      25,
+      26,
+      27,
+      27,
+      28
+    ]
+  },
+  {
+    "id": 5,
+    "crop": "Cardamom",
+    "cat": "Spices",
+    "farmer": "Cariappa K.",
+    "phone": "9845012305",
+    "dist": "Hassan",
+    "price": 1850,
+    "qty": 40,
+    "org": true,
+    "trend": [
+      1700,
+      1750,
+      1780,
+      1800,
+      1830,
+      1850
+    ]
+  },
+  {
+    "id": 6,
+    "crop": "Toor dal (Tur)",
+    "cat": "Pulses",
+    "farmer": "Nagaraj S.",
+    "phone": "9845012306",
+    "dist": "Mandya",
+    "price": 96,
+    "qty": 600,
+    "org": false,
+    "trend": [
+      100,
+      99,
+      98,
+      98,
+      97,
+      96
+    ]
+  },
+  {
+    "id": 7,
+    "crop": "Banana (Elakki)",
+    "cat": "Fruits",
+    "farmer": "Kavitha R.",
+    "phone": "9845012307",
+    "dist": "Mysuru",
+    "price": 54,
+    "qty": 450,
+    "org": true,
+    "trend": [
+      48,
+      50,
+      50,
+      52,
+      53,
+      54
+    ]
+  },
+  {
+    "id": 8,
+    "crop": "Carrot",
+    "cat": "Vegetables",
+    "farmer": "Muniyappa",
+    "phone": "9845012308",
+    "dist": "Chikkaballapur",
+    "price": 34,
+    "qty": 25,
+    "org": false,
+    "trend": [
+      40,
+      38,
+      36,
+      35,
+      35,
+      34
+    ]
+  },
+  {
+    "id": 9,
+    "crop": "Rice (Sona Masuri)",
+    "cat": "Grains",
+    "farmer": "Honnappa D.",
+    "phone": "9845012309",
+    "dist": "Mandya",
+    "price": 58,
+    "qty": 3000,
+    "org": false,
+    "trend": [
+      56,
+      56,
+      57,
+      57,
+      58,
+      58
+    ]
+  },
+  {
+    "id": 10,
+    "crop": "Green chilli",
+    "cat": "Vegetables",
+    "farmer": "Fatima Begum",
+    "phone": "9845012310",
+    "dist": "Dharwad",
+    "price": 60,
+    "qty": 180,
+    "org": true,
+    "trend": [
+      70,
+      68,
+      66,
+      64,
+      62,
+      60
+    ]
+  },
+  {
+    "id": 11,
+    "crop": "Tomato",
+    "cat": "Vegetables",
+    "farmer": "Srinivas M.",
+    "phone": "9845012311",
+    "dist": "Chikkaballapur",
+    "price": 24,
+    "qty": 500,
+    "org": true,
+    "trend": [
+      31,
+      29,
+      27,
+      26,
+      25,
+      24
+    ]
+  },
+  {
+    "id": 12,
+    "crop": "Black pepper",
+    "cat": "Spices",
+    "farmer": "Thimmaiah B.",
+    "phone": "9845012312",
+    "dist": "Hassan",
+    "price": 620,
+    "qty": 60,
+    "org": true,
+    "trend": [
+      580,
+      590,
+      600,
+      605,
+      612,
+      620
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "santhe-farmer-market",
+  "version": "1.0.0",
+  "description": "Local Farmer Market Information System",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "MIT"
+}

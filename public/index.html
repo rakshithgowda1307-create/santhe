@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santhe – Local Farmer Market</title>
+<meta name="claude:search" content="Local farmer market information system. Consumers search crops by name, district, price and organic status, see farmer contact details and price trends, and farmers post their own crop listings. Looks like a green and turmeric market price board. Similar to a farm-to-consumer marketplace or mandi price app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2e6;--card:#fff;--ink:#1d2420;--mute:#5b675f;--green:#1f4d3a;--onGreen:#f3f7ee;--gold:#e8b923;--line:#cfd8c4;--warn:#b3402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b261f;--ink:#e9efe4;--mute:#9db0a2;--green:#0f2a20;--onGreen:#f3f7ee;--gold:#e8b923;--line:#2d3d33;--warn:#e07a63}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1b261f;--ink:#e9efe4;--mute:#9db0a2;--green:#0f2a20;--onGreen:#f3f7ee;--gold:#e8b923;--line:#2d3d33;--warn:#e07a63}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Bitter,Georgia,serif;margin:0}
+.top{background:var(--green);color:var(--onGreen);padding:20px 16px 18px}
+.wrap{max-width:1000px;margin:0 auto}
+.top h1{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.5px}
+.top p{margin:4px 0 14px;opacity:.85;max-width:56ch}
+.board{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:0 0 auto;background:rgba(255,255,255,.08);border:1px dashed rgba(243,247,238,.4);border-radius:6px;padding:8px 12px;min-width:112px}
+.chip b{display:block;font-family:Bitter,serif;font-size:20px;color:var(--gold)}
+.chip span{font-size:13px;opacity:.85}
+nav{display:flex;gap:6px;margin:16px 0}
+nav button{flex:1;padding:11px;border:2px solid var(--green);background:transparent;color:var(--ink);font:700 15px inherit;font-family:inherit;border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--green);color:var(--onGreen)}
+main{padding:0 16px 40px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input[type=search]{grid-column:1/-1}}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.org{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:12px}
+.org input{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;border-left:6px solid var(--gold)}
+.card.organic{border-left-color:#3f9b5f}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{font-size:20px}
+.price{font:800 22px Bitter,serif;white-space:nowrap}
+.price small{font:400 13px "Nunito Sans",sans-serif;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--line);margin-right:4px}
+.tag.o{background:#3f9b5f;color:#fff}
+.tag.low{background:var(--warn);color:#fff}
+svg.sp{width:100%;height:34px;margin:6px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.b{padding:8px 12px;border-radius:6px;border:0;font:700 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block;background:var(--green);color:var(--onGreen)}
+.b.alt{background:transparent;color:var(--ink);border:2px solid var(--green)}
+.b.wa{background:#25a244;color:#fff}
+.empty{padding:30px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:6px}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;max-width:560px}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{margin-top:12px;padding:10px;border-radius:6px;background:var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Santhe</h1>
+<p>Buy fresh crops straight from farmers near you. See what is in stock, today’s price, and call the farmer directly.</p>
+<div class="board" id="board" aria-label="Average price per kg by crop"></div>
+</div></header>
+
+<main class="wrap">
+<nav aria-label="Switch view">
+<button id="tabBuy" aria-pressed="true">Find crops</button>
+<button id="tabSell" aria-pressed="false">I’m a farmer</button>
+</nav>
+
+<section id="buy">
+<div class="filters">
+<input type="search" id="q" placeholder="Search crop or farmer" aria-label="Search crop or farmer">
+<select id="dist" aria-label="District"></select>
+<select id="cat" aria-label="Category"></select>
+<select id="sort" aria-label="Sort by">
+<option value="new">Newest</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option>
+</select>
+</div>
+<label class="org"><input type="checkbox" id="org"> Organic only</label>
+<p class="meta" id="count"></p>
+<div class="grid" id="list"></div>
+</section>
+
+<section id="sell" hidden>
+<h2>Post your crop</h2>
+<p class="meta">Buyers will see your price and phone number. New phone numbers are registered automatically; returning farmers log in with the same password.</p>
+<form id="f" novalidate>
+<label for="fn">Your name</label><input id="fn" required>
+<div class="two">
+<div><label for="fp">Phone (10 digits)</label><input id="fp" inputmode="numeric" maxlength="10" required></div>
+<div><label for="fd">District</label><select id="fd"></select></div>
+</div>
+<div class="two">
+<div><label for="fc">Crop</label><input id="fc" required placeholder="e.g. Tomato"></div>
+<div><label for="fk">Category</label><select id="fk"></select></div>
+</div>
+<div class="two">
+<div><label for="fpr">Price per kg (₹)</label><input id="fpr" type="number" min="1" required></div>
+<div><label for="fq">Quantity (kg)</label><input id="fq" type="number" min="1" required></div>
+</div>
+<label for="fw">Password (new farmers: choose one, returning farmers: enter yours)</label><input id="fw" type="password" minlength="4" required>
+<label class="org"><input type="checkbox" id="fo"> Grown organically</label>
+<button class="b" type="submit">Post listing</button>
+<div class="msg" id="msg" hidden role="status"></div>
+</form>
+</section>
+<p class="note">Sample data for demonstration. Farmer names and phone numbers are fictional.</p>
+</main>
+
+<script>
+var DISTS=["Mysuru","Mandya","Kolar","Belagavi","Dharwad","Hassan","Tumakuru","Chikkaballapur"];
+var CATS=["Vegetables","Fruits","Grains","Pulses","Spices"];
+var data=[];
+function load(){return fetch("/api/listings").then(function(r){return r.json()}).then(function(d){data=d.reverse();board();render()})}
+var $=function(i){return document.getElementById(i)};
+function fill(sel,arr,all){sel.innerHTML=(all?'<option value="">'+all+'</option>':'')+arr.map(function(a){return'<option>'+a+'</option>'}).join('')}
+fill($("dist"),DISTS,"All districts");fill($("cat"),CATS,"All categories");fill($("fd"),DISTS);fill($("fk"),CATS);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function spark(t){var mn=Math.min.apply(0,t),mx=Math.max.apply(0,t),r=mx-mn||1;
+var p=t.map(function(v,i){return(i*(200/(t.length-1))).toFixed(1)+","+(30-(v-mn)/r*26).toFixed(1)}).join(" ");
+var up=t[t.length-1]>=t[0];
+return'<svg class="sp" viewBox="0 0 200 34" preserveAspectRatio="none" role="img" aria-label="Price '+(up?"rising":"falling")+' over six weeks"><polyline points="'+p+'" fill="none" stroke="'+(up?"#3f9b5f":"#b3402a")+'" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+function board(){var m={};data.forEach(function(d){(m[d.crop]=m[d.crop]||[]).push(d.price)});
+$("board").innerHTML=Object.keys(m).slice(0,8).map(function(k){var a=m[k],avg=Math.round(a.reduce(function(x,y){return x+y})/a.length);return'<div class="chip"><b>₹'+avg+'</b><span>'+esc(k)+'</span></div>'}).join("")}
+function render(){
+var q=$("q").value.trim().toLowerCase(),d=$("dist").value,c=$("cat").value,o=$("org").checked,s=$("sort").value;
+var r=data.filter(function(x){return(!q||(x.crop+" "+x.farmer).toLowerCase().indexOf(q)>-1)&&(!d||x.dist===d)&&(!c||x.cat===c)&&(!o||x.org)});
+if(s==="pl")r.sort(function(a,b){return a.price-b.price});else if(s==="ph")r.sort(function(a,b){return b.price-a.price});
+$("count").textContent=r.length+" listing"+(r.length===1?"":"s")+" found";
+$("list").innerHTML=r.length?r.map(function(x){
+var t=x.trend||[x.price,x.price,x.price];
+return'<article class="card'+(x.org?' organic':'')+'"><div class="row"><div><h3>'+esc(x.crop)+'</h3><div class="meta">'+esc(x.farmer)+', '+esc(x.dist)+'</div></div><div class="price">₹'+x.price+'<small>/kg</small></div></div>'
++'<span class="tag">'+esc(x.cat)+'</span>'+(x.org?'<span class="tag o">Organic</span>':'')+(x.qty<50?'<span class="tag low">Low stock</span>':'')
++'<div class="meta">'+x.qty+' kg available</div>'+spark(t)
++'<div class="btns" data-id="'+x.id+'"><button class="b show">Show phone</button></div></article>'}).join(""):'<div class="empty">No crops match. Clear a filter or search a different crop.</div>'}
+$("list").addEventListener("click",function(e){
+if(!e.target.classList.contains("show"))return;
+var box=e.target.parentNode,x=data.filter(function(d){return String(d.id)===box.getAttribute("data-id")})[0];
+box.innerHTML='<a class="b" href="tel:+91'+x.phone+'">Call '+x.phone+'</a><a class="b wa" target="_blank" rel="noopener" href="https://wa.me/91'+x.phone+'?text='+encodeURIComponent("Hello, I saw your "+x.crop+" listing on Santhe. Is it still available?")+'">WhatsApp</a>'});
+["q","dist","cat","org","sort"].forEach(function(i){$(i).addEventListener("input",render)});
+function tab(sell){$("buy").hidden=sell;$("sell").hidden=!sell;$("tabBuy").setAttribute("aria-pressed",!sell);$("tabSell").setAttribute("aria-pressed",sell)}
+$("tabBuy").onclick=function(){tab(false)};$("tabSell").onclick=function(){tab(true)};
+$("f").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m.hidden=false;
+var body={name:$("fn").value.trim(),phone:$("fp").value.trim(),password:$("fw").value,district:$("fd").value,crop:$("fc").value.trim(),category:$("fk").value,price:+$("fpr").value,qty:+$("fq").value,organic:$("fo").checked};
+fetch("/api/listings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+.then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+.then(function(x){if(!x.ok){m.textContent=x.j.error;return}
+$("f").reset();m.textContent=x.j.message;load()})
+.catch(function(){m.textContent="Cannot reach the server. Check that it is running."})});
+load();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}
+</script>
+</body>
+</html>
