@@ -4,5 +4,6 @@
   "description": "Local Farmer Market Information System",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": { "pg": "^8.11.0" }
 }
