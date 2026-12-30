@@ -4,7 +4,7 @@
 1. Install Node.js 16 or newer from https://nodejs.org
 2. In VS Code: File > Open Folder > select this `santhe` folder
 3. Open the terminal (Ctrl + `) and run:  `npm start`
-4. Open http://localhost:3000 in your browser
+4. Open https://santhe.onrender.com/ in your browser
 
 No `npm install` is needed: the server uses only built-in Node modules.
 
